@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friesian Cheval — Global Metal Trade</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --steel: #1a1f2e;
+    --iron: #2c3347;
+    --green: #1db954;
+    --green-dim: #14803a;
+    --rust: #c45e2a;
+    --white: #f0eeea;
+    --muted: #8a9099;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.2em;
+    color: var(--white);
+  }
+  .loader-logo span { color: var(--green); }
+  .loader-bar {
+    width: 200px; height: 2px;
+    background: var(--iron);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .loader-fill {
+    height: 100%;
+    background: var(--green);
+    animation: fill 1.4s ease forwards;
+  }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    background: var(--green);
+    color: var(--black) !important;
+    font-weight: 600 !important;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #25e066 !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(29,185,84,0.07) 0%, transparent 70%),
+      linear-gradient(180deg, #0a0a0a 0%, #0e1118 100%);
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(29,185,84,0.3);
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.93;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+  .hero-h1 .accent { color: var(--green); }
+  .hero-h1 .stroke {
+    -webkit-text-stroke: 1px rgba(240,238,234,0.3);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    padding: 0.9rem 2rem;
+    background: var(--green);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(29,185,84,0.35); }
+  .btn-ghost {
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-right { position: relative; z-index: 1; display: flex; justify-content: flex-end; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    width: 380px;
+  }
+  .stat-box {
+    background: var(--steel);
+    padding: 2rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.4rem;
+    transition: background 0.25s;
+  }
+  .stat-box:hover { background: var(--iron); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .stat-flag {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ── SCROLLING TICKER ── */
+  .ticker-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    background: var(--steel);
+  }
+  .ticker {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: ticker 25s linear infinite;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .ticker-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--steel);
+  }
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .about-tile {
+    background: var(--iron);
+    padding: 2rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    transition: background 0.25s;
+  }
+  .about-tile:hover { background: #2e3550; }
+  .about-tile-icon { font-size: 1.8rem; }
+  .about-tile-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .about-tile-text { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── OFFERINGS ── */
+  #offerings { background: var(--black); }
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .offering-card {
+    background: var(--steel);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: background 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .offering-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .offering-card:hover { background: var(--iron); }
+  .offering-card:hover::before { transform: scaleX(1); }
+  .offering-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+  }
+  .offering-icon { font-size: 2rem; }
+  .offering-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+  }
+  .offering-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── SOURCING MAP ── */
+  #sourcing {
+    background: var(--steel);
+    text-align: center;
+  }
+  .sourcing-countries {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+  .country-card {
+    background: var(--iron);
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    transition: border-color 0.25s, transform 0.25s;
+    min-width: 160px;
+    cursor: default;
+  }
+  .country-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .country-flag { font-size: 2.5rem; }
+  .country-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+  .country-product { font-size: 0.72rem; color: var(--muted); text-align: center; }
+
+  /* ── PROBLEMS & SOLUTIONS ── */
+  #solutions {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .problems-list, .solutions-list {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .problem-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    background: var(--steel);
+    border-radius: 2px;
+    transition: border-color 0.25s;
+  }
+  .problem-item:hover { border-color: var(--rust); }
+  .problem-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .problem-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .problem-text { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  .solution-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    background: var(--steel);
+    border-radius: 2px;
+    transition: border-color 0.25s;
+  }
+  .solution-item:hover { border-color: var(--green); }
+  .solution-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--black);
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* ── MARKET SIZE ── */
+  #market {
+    background: var(--steel);
+    text-align: center;
+  }
+  .market-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .market-card {
+    background: var(--iron);
+    border: 1px solid var(--border);
+    padding: 3rem 2rem;
+    border-radius: 4px;
+    text-align: left;
+    transition: border-color 0.25s;
+  }
+  .market-card:hover { border-color: var(--green); }
+  .market-region {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .market-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .market-cagr {
+    font-size: 0.82rem;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .market-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── WHY US ── */
+  #why { background: var(--black); }
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .usp-card {
+    background: var(--steel);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    transition: background 0.25s;
+  }
+  .usp-card:hover { background: var(--iron); }
+  .usp-icon { font-size: 2rem; }
+  .usp-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+  }
+  .usp-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--steel);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    background: var(--iron);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    border-radius: 2px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus { border-color: var(--green); }
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+  .contact-form select option { background: var(--iron); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-item-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: rgba(29,185,84,0.12);
+    border: 1px solid rgba(29,185,84,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-item-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .contact-item-value { font-size: 0.9rem; color: var(--white); font-weight: 500; }
+
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    background: #25D366;
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    margin-top: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--green); }
+  .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy { font-size: 0.72rem; color: #555; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+    .hero-right { justify-content: flex-start; }
+    .hero-stats { width: 100%; }
+    section { padding: 4rem 1.5rem; }
+    #about, #solutions, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .offerings-grid { grid-template-columns: 1fr; }
+    .usp-grid { grid-template-columns: 1fr; }
+    .market-cards { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">FRIESIAN<span>CHEVAL</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">FRIESIAN<span>CHEVAL</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Products</a></li>
+    <li><a href="#sourcing">Sourcing</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Global Metal Trade · Est. India</div>
+    <h1 class="hero-h1">
+      GLOBAL<br>
+      <span class="accent">METAL</span><br>
+      <span class="stroke">TRADE</span>
+    </h1>
+    <p class="hero-sub">Premium ferrous &amp; non-ferrous metal scrap imported from UAE, Qatar, USA and Brazil — fuelling India's recycling and manufacturing future.</p>
+    <div class="hero-btns">
+      <a href="#offerings" class="btn-primary">Our Products</a>
+      <a href="#contact" class="btn-ghost">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-flag">🇦🇪</div>
+        <div class="stat-num">UAE</div>
+        <div class="stat-label">Primary Source</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-flag">🇧🇷</div>
+        <div class="stat-num">BRA</div>
+        <div class="stat-label">Key Supplier</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-flag">🇺🇸</div>
+        <div class="stat-num">USA</div>
+        <div class="stat-label">Partner Market</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-flag">🇶🇦</div>
+        <div class="stat-num">QAT</div>
+        <div class="stat-label">GCC Network</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span class="dot"></span> FERROUS METAL SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> COPPER SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> ALUMINUM SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> BRASS SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> ZINC SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> STEEL SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> IRON SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> CIRCULAR ECONOMY</span>
+    <span class="ticker-item"><span class="dot"></span> SUSTAINABLE TRADE</span>
+    <span class="ticker-item"><span class="dot"></span> LME TRACKED PRICING</span>
+    <!-- repeat for infinite effect -->
+    <span class="ticker-item"><span class="dot"></span> FERROUS METAL SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> COPPER SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> ALUMINUM SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> BRASS SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> ZINC SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> STEEL SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> IRON SCRAP</span>
+    <span class="ticker-item"><span class="dot"></span> CIRCULAR ECONOMY</span>
+    <span class="ticker-item"><span class="dot"></span> SUSTAINABLE TRADE</span>
+    <span class="ticker-item"><span class="dot"></span> LME TRACKED PRICING</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2 class="section-title">BUILT ON TRUST.<br>DRIVEN BY<br><span style="color:var(--green)">QUALITY.</span></h2>
+    <p class="section-body">Friesian Cheval is a global metal trading company specializing in the import and supply of high-quality ferrous and non-ferrous metal scrap. We connect international suppliers with India's leading recycling and manufacturing industries — ensuring transparent, ethical, and sustainable trade in every shipment.</p>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-tile">
+      <div class="about-tile-icon">🌐</div>
+      <div class="about-tile-title">Global Reach</div>
+      <div class="about-tile-text">Direct partnerships across 4 continents for consistent quality supply</div>
+    </div>
+    <div class="about-tile">
+      <div class="about-tile-icon">✅</div>
+      <div class="about-tile-title">Verified Quality</div>
+      <div class="about-tile-text">Every shipment inspected to international grading and recycling standards</div>
+    </div>
+    <div class="about-tile">
+      <div class="about-tile-icon">📊</div>
+      <div class="about-tile-title">LME Tracked</div>
+      <div class="about-tile-text">Real-time market intelligence to offer the most competitive pricing</div>
+    </div>
+    <div class="about-tile">
+      <div class="about-tile-icon">♻️</div>
+      <div class="about-tile-title">Sustainable</div>
+      <div class="about-tile-text">Promoting circular economy and eco-responsible trade across India</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="offerings">
+  <div class="reveal">
+    <div class="section-eyebrow">What We Trade</div>
+    <h2 class="section-title">OUR<br><span style="color:var(--green)">OFFERINGS</span></h2>
+  </div>
+  <div class="offerings-grid">
+    <div class="offering-card reveal">
+      <div class="offering-num">01</div>
+      <div class="offering-icon">⚙️</div>
+      <div class="offering-title">Ferrous Metal Scrap</div>
+      <div class="offering-text">High-quality iron and steel scrap sourced from trusted global suppliers for India's recycling and steel manufacturing industries.</div>
+    </div>
+    <div class="offering-card reveal">
+      <div class="offering-num">02</div>
+      <div class="offering-icon">🔩</div>
+      <div class="offering-title">Non-Ferrous Metal Scrap</div>
+      <div class="offering-text">Premium-grade copper, aluminum, brass, and zinc scrap meeting international purity and grading standards.</div>
+    </div>
+    <div class="offering-card reveal">
+      <div class="offering-num">03</div>
+      <div class="offering-icon">🚢</div>
+      <div class="offering-title">Custom Import Solutions</div>
+      <div class="offering-text">End-to-end import assistance including logistics, documentation, and compliance with global trade norms.</div>
+    </div>
+    <div class="offering-card reveal">
+      <div class="offering-num">04</div>
+      <div class="offering-icon">📦</div>
+      <div class="offering-title">Bulk Supply Contracts</div>
+      <div class="offering-text">Long-term supply agreements ensuring stable pricing and consistent raw material flow for industrial clients.</div>
+    </div>
+    <div class="offering-card reveal">
+      <div class="offering-num">05</div>
+      <div class="offering-icon">🤝</div>
+      <div class="offering-title">Recycling Partnerships</div>
+      <div class="offering-text">Collaboration with recycling units to promote sustainable material recovery and support the circular economy.</div>
+    </div>
+    <div class="offering-card reveal" style="background: rgba(29,185,84,0.07); border: 1px solid rgba(29,185,84,0.2);">
+      <div class="offering-num" style="color:var(--white)">→</div>
+      <div class="offering-icon">💬</div>
+      <div class="offering-title">Ready to Source?</div>
+      <div class="offering-text" style="margin-bottom:1rem;">Tell us your requirement and our team will connect with you within 24 hours.</div>
+      <a href="#contact" class="btn-primary" style="width:fit-content; font-size:0.75rem; padding: 0.7rem 1.4rem;">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCING -->
+<section id="sourcing">
+  <div class="reveal">
+    <div class="section-eyebrow">Global Network</div>
+    <h2 class="section-title">WHERE WE<br><span style="color:var(--green)">SOURCE FROM</span></h2>
+    <p class="section-body" style="margin: 0 auto 0;">Strong partnerships across four key international markets ensure consistent availability and quality at every shipment.</p>
+  </div>
+  <div class="sourcing-countries">
+    <div class="country-card reveal">
+      <div class="country-flag">🇦🇪</div>
+      <div class="country-name">UAE</div>
+      <div class="country-product">Ferrous · Non-Ferrous<br>Steel · Copper · Aluminum</div>
+    </div>
+    <div class="country-card reveal">
+      <div class="country-flag">🇶🇦</div>
+      <div class="country-name">Qatar</div>
+      <div class="country-product">Ferrous · Mixed Scrap<br>GCC Industrial Surplus</div>
+    </div>
+    <div class="country-card reveal">
+      <div class="country-flag">🇺🇸</div>
+      <div class="country-name">USA</div>
+      <div class="country-product">Premium Grade Scrap<br>Copper · Brass · Zinc</div>
+    </div>
+    <div class="country-card reveal">
+      <div class="country-flag">🇧🇷</div>
+      <div class="country-name">Brazil</div>
+      <div class="country-product">Aluminum · Steel Scrap<br>Industrial Metals</div>
+    </div>
+    <div class="country-card reveal" style="border-color: rgba(29,185,84,0.3);">
+      <div class="country-flag">🇮🇳</div>
+      <div class="country-name">India</div>
+      <div class="country-product">End Market<br>Recyclers · Manufacturers</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS & SOLUTIONS -->
+<section id="solutions">
+  <div class="reveal">
+    <div class="section-eyebrow">The Challenge</div>
+    <h2 class="section-title">MARKET<br>PROBLEMS</h2>
+    <div class="problems-list">
+      <div class="problem-item">
+        <div class="problem-icon">📉</div>
+        <div>
+          <div class="problem-title">Price Volatility</div>
+          <div class="problem-text">LME-driven fluctuations create uncertainty and compress profit margins for buyers.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">⚔️</div>
+        <div>
+          <div class="problem-title">High Competition</div>
+          <div class="problem-text">Intense pressure from domestic traders and global suppliers reduces pricing flexibility.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">🚛</div>
+        <div>
+          <div class="problem-title">Supply Chain Disruptions</div>
+          <div class="problem-text">Global logistics challenges and geopolitical factors impact delivery timelines.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">⚠️</div>
+        <div>
+          <div class="problem-title">Quality Inconsistency</div>
+          <div class="problem-text">Lack of standardized grading from varying suppliers affects manufacturing efficiency.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="section-eyebrow">Our Answer</div>
+    <h2 class="section-title">OUR<br><span style="color:var(--green)">SOLUTIONS</span></h2>
+    <div class="solutions-list">
+      <div class="solution-item">
+        <div class="solution-check">✓</div>
+        <div>
+          <div class="problem-title">Market Intelligence</div>
+          <div class="problem-text">We track LME trends and global market movements to offer competitive, transparent pricing.</div>
+        </div>
+      </div>
+      <div class="solution-item">
+        <div class="solution-check">✓</div>
+        <div>
+          <div class="problem-title">Global Sourcing Network</div>
+          <div class="problem-text">Partnerships across UAE, Qatar, USA, and Brazil ensure consistent premium-quality supply.</div>
+        </div>
+      </div>
+      <div class="solution-item">
+        <div class="solution-check">✓</div>
+        <div>
+          <div class="problem-title">Quality Assurance</div>
+          <div class="problem-text">Every shipment undergoes strict inspection to meet international grading and recycling standards.</div>
+        </div>
+      </div>
+      <div class="solution-item">
+        <div class="solution-check">✓</div>
+        <div>
+          <div class="problem-title">Sustainable Trade Practices</div>
+          <div class="problem-text">Promoting eco-friendly recycling and circular economy initiatives across India's industrial ecosystem.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET SIZE -->
+<section id="market">
+  <div class="reveal">
+    <div class="section-eyebrow">Market Opportunity</div>
+    <h2 class="section-title">A GROWING<br><span style="color:var(--green)">MARKET</span></h2>
+  </div>
+  <div class="market-cards">
+    <div class="market-card reveal">
+      <div class="market-region">🇮🇳 India Market</div>
+      <div class="market-value">$21.4B</div>
+      <div class="market-cagr">↑ 7.3% CAGR (2025–2030)</div>
+      <div class="market-desc">Projected revenue of India's metal recycling market by 2030, driven by manufacturing growth and circular economy policies.</div>
+    </div>
+    <div class="market-card reveal">
+      <div class="market-region">🌍 Global Market</div>
+      <div class="market-value">$1.13T</div>
+      <div class="market-cagr">↑ 4.0% CAGR (2024–2030)</div>
+      <div class="market-desc">Global metal recycling market projected to reach USD 1.135 trillion by 2030 from USD 850 billion in 2023.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2 class="section-title">OUR UNIQUE<br><span style="color:var(--green)">ADVANTAGE</span></h2>
+  </div>
+  <div class="usp-grid">
+    <div class="usp-card reveal">
+      <div class="usp-icon">🌐</div>
+      <div class="usp-title">Global Sourcing Excellence</div>
+      <div class="usp-text">Direct imports from trusted suppliers across UAE, Qatar, USA and Brazil ensuring consistent premium quality in every container.</div>
+    </div>
+    <div class="usp-card reveal">
+      <div class="usp-icon">🛡️</div>
+      <div class="usp-title">Quality &amp; Compliance Focus</div>
+      <div class="usp-text">Every shipment undergoes rigorous multi-point inspection meeting international recycling and manufacturing grade standards.</div>
+    </div>
+    <div class="usp-card reveal">
+      <div class="usp-icon">📈</div>
+      <div class="usp-title">Market Expertise</div>
+      <div class="usp-text">Deep understanding of LME trends and pricing dynamics enables competitive, transparent, and fair trade outcomes.</div>
+    </div>
+    <div class="usp-card reveal">
+      <div class="usp-icon">♻️</div>
+      <div class="usp-title">Sustainability Commitment</div>
+      <div class="usp-text">Promoting eco-friendly recycling and actively supporting India's circular economy and industrial sustainability goals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title">LET'S<br><span style="color:var(--green)">TRADE</span></h2>
+    <p class="section-body" style="margin-bottom:2rem;">Ready to source premium metal scrap for your plant or recycling unit? Send us your requirement and our team will respond within 24 hours.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Gujarat, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div>
+          <div class="contact-item-label">Trade Focus</div>
+          <div class="contact-item-value">UAE · Qatar · USA · Brazil → India</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/" class="whatsapp-btn">
+      <span>💬</span> Chat on WhatsApp
+    </a>
+  </div>
+  <div class="reveal">
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="Your Name" />
+        <input type="text" placeholder="Company Name" />
+      </div>
+      <div class="form-row">
+        <input type="email" placeholder="Email Address" />
+        <input type="tel" placeholder="Phone Number" />
+      </div>
+      <select>
+        <option value="" disabled selected>Product Interest</option>
+        <option>Ferrous Metal Scrap</option>
+        <option>Copper Scrap</option>
+        <option>Aluminum Scrap</option>
+        <option>Brass Scrap</option>
+        <option>Zinc Scrap</option>
+        <option>Bulk Supply Contract</option>
+        <option>Custom Import Solution</option>
+      </select>
+      <textarea placeholder="Tell us your requirement — material type, quantity, destination port..."></textarea>
+      <button class="btn-primary" style="cursor:pointer; border:none; font-size:0.85rem;" onclick="alert('Thank you! We will contact you within 24 hours.')">
+        Send Enquiry →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">FRIESIAN<span>CHEVAL</span></div>
+    <div class="footer-tagline">"Global Metal Trade. Sustainable Future."</div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#offerings">Products</a>
+    <a href="#sourcing">Sourcing</a>
+    <a href="#market">Market</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Friesian Cheval Pvt Ltd · Gujarat, India</div>
+</footer>
+
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1600);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 50 ? '0.8rem 4rem' : '1.2rem 4rem';
+  });
+</script>
+</body>
+</html>
